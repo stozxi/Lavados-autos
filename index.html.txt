@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavado de Coches Premium</title>
+
+<!-- Fuentes -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+/* Reset */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Roboto',sans-serif; scroll-behavior:smooth;}
+a{text-decoration:none;color:inherit;}
+
+/* Colores */
+:root{
+    --primary:#1e90ff;
+    --secondary:#f0f0f0;
+    --text:#333;
+}
+
+/* Menú */
+nav{
+    position:fixed; top:0;width:100%;background:var(--primary);z-index:1000;
+    display:flex; justify-content:center; padding:15px 0; box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+nav a{
+    color:#fff; margin:0 20px; font-weight:bold; transition:0.3s; font-family:'Montserrat',sans-serif;
+}
+nav a:hover{color:#f0f0f0;}
+
+/* Header */
+header{
+    background:url('https://images.unsplash.com/photo-1563720221141-f0c737d6b3a1?auto=format&fit=crop&w=1950&q=80')center/cover no-repeat;
+    height:90vh; display:flex; justify-content:center; align-items:center; text-align:center; color:#fff;
+    position:relative;
+}
+header::after{
+    content:""; position:absolute;top:0;left:0;width:100%;height:100%; background:rgba(30,144,255,0.7);
+}
+header .content{position:relative; z-index:1;}
+header h1{font-family:'Playfair Display', serif; font-size:3rem;margin-bottom:20px;}
+header p{font-size:1.3rem;margin-bottom:30px;}
+header button{
+    padding:15px 40px;border:none;border-radius:50px;background:#fff;color:var(--primary);font-weight:bold;font-size:1.2rem;
+    cursor:pointer; transition:0.3s;
+}
+header button:hover{background:#f0f0f0;}
+
+/* Secciones */
+section{padding:80px 20px;}
+section:nth-child(even){background:var(--secondary);}
+h2{font-family:'Montserrat',sans-serif;font-size:2.2rem;margin-bottom:30px;color:var(--primary); text-align:center;}
+
+/* Servicios */
+.cards{display:flex; flex-wrap:wrap; justify-content:center; gap:25px;}
+.card{background:#fff;padding:20px;border-radius:15px;width:300px;box-shadow:0 6px 20px rgba(0,0,0,0.1);transition:0.3s; text-align:center;}
+.card:hover{transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+.card img{width:100%;border-radius:15px;margin-bottom:15px;}
+.card h3{color:var(--primary); margin-bottom:10px;font-family:'Montserrat',sans-serif;}
+.card p{color:#555;margin-bottom:10px;}
+.card span{font-weight:bold;font-size:1.1rem;color:var(--primary);}
+
+/* Formulario wizard */
+.form-section{background:var(--primary); color:#fff;text-align:center;}
+#wizardForm{max-width:500px;margin:0 auto; display:flex; flex-direction:column;}
+.step{display:none;flex-direction:column;gap:15px;}
+.step.active{display:flex;}
+input,select{padding:15px;border-radius:10px;border:none;font-size:1rem;}
+button.next, button.submit, button.prev{padding:15px;border-radius:50px;border:none;font-weight:bold;cursor:pointer;transition:0.3s;}
+button.next, button.submit{background:#fff;color:var(--primary);}
+button.prev{background:#f0f0f0;color:var(--primary);}
+button:hover{opacity:0.8;}
+
+/* Footer */
+footer{background:var(--primary);color:#fff;text-align:center;padding:30px 20px; font-family:'Montserrat',sans-serif;}
+
+/* Animaciones Scroll */
+.fade-in{opacity:0; transform:translateY(20px); transition:1s;}
+.fade-in.visible{opacity:1; transform:translateY(0);}
+
+/* Responsive */
+@media(max-width:768px){.cards{flex-direction:column; align-items:center;}}
+</style>
+</head>
+<body>
+
+<!-- Menú -->
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#bienvenida">Bienvenida</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#reserva">Reserva</a>
+</nav>
+
+<!-- Header / Hero -->
+<header id="inicio">
+    <div class="content">
+        <h1>Lavado de Coches Premium</h1>
+        <p>Rápido, cómodo y profesional sin salir de casa.</p>
+        <button onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reserva Ahora</button>
+    </div>
+</header>
+
+<!-- Bienvenida -->
+<section id="bienvenida">
+    <h2 class="fade-in">¡Bienvenido! Un buen día para lavar tu coche, ¿eh?</h2>
+    <p class="fade-in" style="text-align:center;max-width:800px;margin:0 auto;color:#555;font-size:1.1rem;">
+        Aquí encontrarás todo lo que necesitas: servicios claros, fotos de nuestros trabajos y un formulario fácil para reservar tu lavado a domicilio.
+    </p>
+</section>
+
+<!-- Servicios -->
+<section id="servicios">
+    <h2 class="fade-in">Nuestros Servicios</h2>
+    <div class="cards">
+        <div class="card fade-in">
+            <img src="https://www.detailerschoice.com/cdn/shop/files/adobestock_108646453_1_1280x933.jpg?v=1677555461" alt="Exterior Básico">
+            <h3>Exterior Básico</h3>
+            <p>Lavado manual de carrocería, secado, llantas y cristales.</p>
+            <span>12€</span>
+        </div>
+        <div class="card fade-in">
+            <img src="https://www.ziebart.com/images/default-source/service-gallery-2019/exterior-detailing/ext_detailing_hand_wash_bottom.jpg?Status=Master&sfvrsn=515dcf6e_6" alt="Interior Básico">
+            <h3>Interior Básico</h3>
+            <p>Aspirado completo, limpieza de salpicadero, puertas y cristales.</p>
+            <span>15€</span>
+        </div>
+        <div class="card fade-in">
+            <img src="https://cdn.prod.website-files.com/5ce681ae5375caf5729444b1/63eaaeb975600d0144baefb1_car-detailing-houston-4.jpg" alt="Completo">
+            <h3>Completo</h3>
+            <p>Exterior + Interior para un resultado impecable.</p>
+            <span>25€</span>
+        </div>
+    </div>
+</section>
+
+<!-- Reserva -->
+<section id="reserva" class="form-section">
+    <h2>Reserva tu lavado</h2>
+    <form id="wizardForm">
+        <div class="step active">
+            <input type="text" id="name" placeholder="Tu nombre" required>
+            <button type="button" class="next">Siguiente</button>
+        </div>
+        <div class="step">
+            <input type="tel" id="phone" placeholder="WhatsApp (solo números)" required>
+            <button type="button" class="prev">Atrás</button>
+            <button type="button" class="next">Siguiente</button>
+        </div>
+        <div class="step">
+            <select id="service" required>
+                <option value="">Selecciona un servicio</option>
+                <option value="Exterior Básico">Exterior Básico - 12€</option>
+                <option value="Interior Básico">Interior Básico - 15€</option>
+                <option value="Completo">Completo - 25€</option>
+            </select>
+            <button type="button" class="prev">Atrás</button>
+            <button type="submit" class="submit">Enviar a WhatsApp</button>
+        </div>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    © 2026 Lavado de Coches Premium • ¡Reserva fácil por WhatsApp!
+</footer>
+
+<!-- JavaScript -->
+<script>
+// Wizard
+const steps=document.querySelectorAll('.step');let stepIndex=0;
+document.querySelectorAll('.next').forEach(btn=>{btn.addEventListener('click',()=>{steps[stepIndex].classList.remove('active');stepIndex++;steps[stepIndex].classList.add('active');});});
+document.querySelectorAll('.prev').forEach(btn=>{btn.addEventListener('click',()=>{steps[stepIndex].classList.remove('active');stepIndex--;steps[stepIndex].classList.add('active');});});
+document.getElementById('wizardForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('name').value.trim();const phone=document.getElementById('phone').value.trim();const service=document.getElementById('service').value;if(name&&phone&&service){const message=`Hola, soy ${name} y quiero reservar el servicio: ${service}.`;const url=`https://wa.me/${phone.replace(/[^0-9]/g,'')}?text=${encodeURIComponent(message)}`;window.open(url,'_blank');}else alert('Completa todos los campos');});
+
+// Scroll Animaciones
+const faders=document.querySelectorAll('.fade-in');
+const appearOptions={threshold:0.2,rootMargin:"0px 0px -50px 0px"};
+const appearOnScroll=new IntersectionObserver(function(entries,appearOnScroll){entries.forEach(entry=>{if(!entry.isIntersecting){return;}else{entry.target.classList.add('visible');appearOnScroll.unobserve(entry.target);}});},appearOptions);
+faders.forEach(fader=>{appearOnScroll.observe(fader);});
+</script>
+
+</body>
+</html>
